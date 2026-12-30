@@ -1,5 +1,8 @@
 # Financial Annual Report Risk Analyst
 
+![Project showcase: Financial Report Risk Analyst](docs/portfolio-cover.svg)
+
+
 A multi-year RAG (Retrieval-Augmented Generation) system that analyzes 5 years of Apple Inc. SEC 10-K filings (2021–2025) and answers financial and risk questions with retrieval-backed, cited answers and deterministic financial ratio calculations.
 
 ---
