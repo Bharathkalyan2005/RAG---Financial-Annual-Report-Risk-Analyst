@@ -1,6 +1,6 @@
 # Financial Annual Report Risk Analyst
 
-A production-grade multi-year RAG (Retrieval-Augmented Generation) system that analyzes 5 years of Apple Inc. SEC 10-K filings (2021–2025) and answers financial and risk questions with retrieval-backed, cited answers and deterministic financial ratio calculations.
+A multi-year RAG (Retrieval-Augmented Generation) system that analyzes 5 years of Apple Inc. SEC 10-K filings (2021–2025) and answers financial and risk questions with retrieval-backed, cited answers and deterministic financial ratio calculations.
 
 ---
 
@@ -60,19 +60,21 @@ A production-grade multi-year RAG (Retrieval-Augmented Generation) system that a
 
 ---
 
-## Empirical Evaluation Benchmark (Phase 9)
+## Empirical Evaluation Benchmark (55 queries)
 
-Evaluated against `eval/testset.jsonl` (30 ground-truth questions across 5 fiscal years 2021–2025):
+The committed evaluation results record 55 ground-truth queries across five fiscal years. The baseline uses dense-vector retrieval; the improved system combines hybrid retrieval, metadata filtering and neural reranking.
 
-| Metric | Baseline (Dense Vector Only) | Improved (Hybrid + Filter + Reranker) | Quality Lift (%) |
-|---|---|---|---|
-| **Recall@1** | 0.2333 (23.3%) | **0.6667 (66.7%)** | **+185.8%** |
-| **Recall@3** | 0.4667 (46.7%) | **0.7667 (76.7%)** | **+64.3%** |
-| **Recall@5** | 0.6000 (60.0%) | **0.8333 (83.3%)** | **+38.9%** |
-| **MRR (Mean Reciprocal Rank)** | 0.3672 | **0.7278** | **+98.2%** |
-| **Year Metadata Precision** | 0.4000 (40.0%) | **0.8467 (84.7%)** | **+111.7%** |
+| Metric | Baseline (Dense Vector Only) | Improved (Hybrid + Filter + Reranker) | Relative Quality Lift |
+|---|---:|---:|---:|
+| **Recall@1** | 0.2182 (21.8%) | **0.6000 (60.0%)** | **+175.0%** |
+| **Recall@3** | 0.3818 (38.2%) | **0.6545 (65.5%)** | **+71.4%** |
+| **Recall@5** | 0.4909 (49.1%) | **0.6909 (69.1%)** | **+40.7%** |
+| **MRR (Mean Reciprocal Rank)** | 0.3185 | **0.6324** | **+98.6%** |
+| **Year Metadata Precision** | 0.3455 (34.5%) | **0.8436 (84.4%)** | **+144.2%** |
 
-*Detailed metrics stored in `eval/results/baseline.json` and `eval/results/improved.json`.*
+The absolute Recall@5 improvement is **20 percentage points** (49.1% → 69.1%). MRR increased from 0.3185 to 0.6324. These are measured results for this evaluation set, not a guarantee of performance on unseen documents.
+
+[Baseline results](eval/results/baseline.json) · [Improved results](eval/results/improved.json) · [Evaluation set](eval/testset.jsonl)
 
 ---
 
